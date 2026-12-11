@@ -1,0 +1,828 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>清水研修旅行の感想文</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Yu Gothic", "Meiryo", sans-serif;
+            background: #f4f6f8;
+            color: #334155;
+            line-height: 2;
+        }
+
+        /* Header */
+
+        header {
+            background: linear-gradient(135deg, #102a43, #0077b6);
+            color: white;
+            text-align: center;
+            padding: 65px 20px;
+        }
+
+        header span {
+            font-size: 13px;
+            letter-spacing: 5px;
+            color: #cce7f5;
+        }
+
+        header h1 {
+            font-size: 38px;
+            letter-spacing: 4px;
+            margin: 15px 0;
+        }
+
+        header p {
+            font-size: 17px;
+            letter-spacing: 3px;
+        }
+
+        /* Main container */
+
+        .container {
+            max-width: 1150px;
+            margin: auto;
+            padding: 30px;
+        }
+
+        .student-info {
+            text-align: right;
+            font-size: 14px;
+            color: #64748b;
+            margin-bottom: 30px;
+        }
+
+        /* Introduction */
+
+        .intro {
+            background: white;
+            border-radius: 16px;
+            padding: 35px;
+            margin-bottom: 40px;
+            border-left: 5px solid #0077b6;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+
+        .intro h2 {
+            color: #102a43;
+            margin-top: 0;
+        }
+
+        /* Photo and text layout */
+
+        .memory {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 40px;
+
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 35px;
+
+            box-shadow: 0 8px 30px rgba(0,0,0,0.06);
+            transition: transform 0.3s ease;
+        }
+
+        .memory:hover {
+            transform: translateY(-4px);
+        }
+
+        /* Alternate photo position */
+
+        .memory:nth-of-type(even) .photo-box {
+            order: 2;
+        }
+
+        .memory:nth-of-type(even) .content {
+            order: 1;
+        }
+
+        /* Clear original photos */
+
+        .photo-box {
+            margin: 0;
+            text-align: center;
+        }
+
+        .photo-box img {
+            display: block;
+            width: 100%;
+            height: auto;
+            max-height: 570px;
+            object-fit: contain;
+            border-radius: 12px;
+        }
+
+        .photo-box figcaption {
+            color: #64748b;
+            font-size: 12px;
+            margin-top: 10px;
+            letter-spacing: 2px;
+        }
+
+        /* Kansoubun text */
+
+        .content {
+            padding: 10px 5px;
+        }
+
+        .number {
+            color: #0077b6;
+            font-size: 13px;
+            letter-spacing: 4px;
+            font-weight: bold;
+        }
+
+        .content h2 {
+            color: #102a43;
+            font-size: 26px;
+            line-height: 1.6;
+            margin: 10px 0 20px;
+        }
+
+        .line {
+            width: 55px;
+            height: 3px;
+            background: #0077b6;
+            margin-bottom: 25px;
+        }
+
+        .content p {
+            font-size: 16px;
+            line-height: 2.2;
+            letter-spacing: 0.5px;
+            margin-bottom: 18px;
+        }
+
+        /* Conclusion */
+
+        .summary {
+            background: #102a43;
+            color: white;
+            border-radius: 20px;
+            padding: 45px;
+            margin-top: 45px;
+        }
+
+        .summary span {
+            color: #90d5f5;
+            font-size: 13px;
+            letter-spacing: 4px;
+        }
+
+        .summary h2 {
+            font-size: 28px;
+            margin-top: 10px;
+        }
+
+        .summary p {
+            line-height: 2.2;
+            font-size: 16px;
+        }
+
+        /* Home button */
+
+        .back-btn {
+            display: block;
+            width: 230px;
+            margin: 40px auto;
+            background: #0077b6;
+            color: white;
+            padding: 14px;
+            text-align: center;
+            text-decoration: none;
+            border-radius: 30px;
+            transition: 0.3s;
+        }
+
+        .back-btn:hover {
+            background: #102a43;
+        }
+
+        footer {
+            background: #102a43;
+            color: #dbeafe;
+            text-align: center;
+            padding: 30px 15px;
+            font-size: 13px;
+            letter-spacing: 1px;
+        }
+
+        /* Mobile responsive */
+
+        @media (max-width: 750px) {
+
+            header h1 {
+                font-size: 25px;
+            }
+
+            header {
+                padding: 40px 15px;
+            }
+
+            .container {
+                padding: 15px;
+            }
+
+            .memory {
+                grid-template-columns: 1fr;
+                gap: 15px;
+                padding: 20px;
+            }
+
+            .memory:nth-of-type(even) .photo-box {
+                order: 0;
+            }
+
+            .memory:nth-of-type(even) .content {
+                order: 1;
+            }
+
+            .content h2 {
+                font-size: 22px;
+            }
+
+            .intro, .summary {
+                padding: 25px;
+            }
+        }
+
+/* =================================
+   Clean and Uniform Website Design
+================================= */
+
+body {
+    margin: 0;
+    background: #f4f6f9;
+    color: #334155;
+    font-family: "Yu Gothic", "Meiryo", sans-serif;
+    font-size: 16px;
+    line-height: 2.1;
+}
+
+/* Header */
+
+header {
+    padding: 55px 20px;
+    background: #102a43;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 36px;
+    letter-spacing: 2px;
+    line-height: 1.5;
+    margin: 15px 0;
+}
+
+header p {
+    font-size: 16px;
+    letter-spacing: 1px;
+}
+
+/* Main container */
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 30px;
+}
+
+.student-info {
+    font-size: 14px;
+    text-align: right;
+    margin-bottom: 25px;
+}
+
+/* Introduction */
+
+.intro {
+    padding: 30px;
+    margin-bottom: 30px;
+    border-radius: 12px;
+    text-align: left;
+}
+
+/* Uniform photo and text layout */
+
+.memory {
+    display: grid;
+    grid-template-columns: minmax(0, 42%) minmax(0, 1fr);
+    align-items: start;
+    gap: 35px;
+
+    padding: 30px;
+    margin-bottom: 30px;
+
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    transition: none;
+}
+
+/* Disable moving animation */
+
+.memory:hover {
+    transform: none;
+}
+
+/* All photos on the left */
+
+.memory .photo-box,
+.memory:nth-of-type(even) .photo-box {
+    order: 0;
+    margin: 0;
+    width: 100%;
+    min-width: 0;
+}
+
+/* All text on the right */
+
+.memory .content,
+.memory:nth-of-type(even) .content {
+    order: 1;
+    min-width: 0;
+    padding: 0;
+}
+
+/* Uniform photo size */
+
+.photo-box img {
+    display: block;
+    width: 100%;
+    height: 340px;
+    max-height: none;
+
+    object-fit: contain;
+    object-position: center;
+
+    background: #f1f5f9;
+    border-radius: 8px;
+}
+
+/* Photo caption */
+
+.photo-box figcaption {
+    font-size: 12px;
+    text-align: center;
+    color: #64748b;
+    letter-spacing: 1px;
+    margin-top: 10px;
+}
+
+/* Memory number */
+
+.number {
+    display: block;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    color: #0077b6;
+    margin-bottom: 10px;
+}
+
+/* Uniform heading size */
+
+.content h2,
+.intro h2,
+.summary h2 {
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.5;
+    letter-spacing: normal;
+    margin: 0 0 15px;
+}
+
+/* Heading underline */
+
+.line {
+    width: 45px;
+    height: 3px;
+    background: #0077b6;
+    margin-bottom: 20px;
+}
+
+/* Clean paragraph alignment */
+
+.content p,
+.intro p,
+.summary p {
+    font-size: 16px;
+    font-weight: 400;
+
+    line-height: 2.1;
+    letter-spacing: normal;
+
+    text-align: left;
+    text-indent: 0;
+
+    word-break: normal;
+    overflow-wrap: anywhere;
+    line-break: strict;
+
+    margin: 0 0 16px;
+}
+
+.content p:last-child {
+    margin-bottom: 0;
+}
+
+/* Conclusion */
+
+.summary {
+    padding: 35px;
+    margin-top: 30px;
+    border-radius: 12px;
+}
+
+/* Home button */
+
+.back-btn {
+    width: 230px;
+    padding: 12px;
+    margin: 35px auto;
+    font-size: 15px;
+    border-radius: 8px;
+}
+
+/* Footer */
+
+footer {
+    padding: 25px 15px;
+    font-size: 13px;
+}
+
+/* Mobile responsive */
+
+@media (max-width: 800px) {
+
+    .container {
+        padding: 15px;
+    }
+
+    header h1 {
+        font-size: 26px;
+    }
+
+    .memory {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 20px;
+    }
+
+    .photo-box img {
+        height: 300px;
+    }
+
+    .content h2,
+    .intro h2,
+    .summary h2 {
+        font-size: 21px;
+    }
+
+    .content p,
+    .intro p,
+    .summary p {
+        font-size: 15px;
+        line-height: 2;
+    }
+
+    .intro,
+    .summary {
+        padding: 20px;
+    }
+}
+/* Header Background Image */
+
+header,
+header.hero {
+    width: 100%;
+    max-width: none;
+    height: 350px;
+    aspect-ratio: auto;
+    margin: 0;
+    border-radius: 0;
+
+    background-image: url("./mates.jpg");
+    background-size: cover;
+    background-position: center 60%;
+    background-repeat: no-repeat;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    color: white;
+    text-align: center;
+    text-shadow: 0 2px 8px black;
+}
+
+
+
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+<header class="hero">
+    <span>SHIMIZU TRIP 2027</span>
+    <h1>仲間と刻んだ思い出</h1>
+    <p>一緒に過ごした忘れられない一日</p>
+</header>
+    <main class="container">
+
+        <div class="student-info">
+            <p>2027年度 ｜ 名前：ススミタ</p>
+        </div>
+
+
+        <!-- はじめに -->
+
+        <div class="intro">
+
+            <h2>はじめに</h2>
+
+            <p>
+                今回の研修旅行では、静岡県の清水を訪れました。
+                美しい自然や海の景色、おいしい食事など、
+                普段の学校生活では味わえないさまざまな経験が
+                できました。写真とともに、今回の旅行で
+                心に残った思い出を紹介します。
+            </p>
+
+        </div>
+
+
+        <!-- 01 三保の松原 -->
+
+        <section class="memory">
+
+            <figure class="photo-box">
+
+                <img src="trees.jpg"
+                     alt="三保の松原の美しい松並木">
+
+                <figcaption>
+                    MIHO NO MATSUBARA
+                </figcaption>
+
+            </figure>
+
+            <div class="content">
+
+                <span class="number">MEMORY 01</span>
+
+                <h2>三保の松原で感じた自然の美しさ</h2>
+
+                <div class="line"></div>
+
+                <p>
+                    三保の松原では、立派な松の木が並ぶ道を
+                    散歩しました。緑に囲まれた道はとても美しく、
+                    歩いているだけで心が落ち着きました。
+                </p>
+
+                <p>
+                    特に、長い年月をかけて成長した大きな松の木が
+                    印象に残りました。自然の中でゆっくりと
+                    過ごすことで、日本の自然の美しさを
+                    改めて感じることができました。
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- 02 清水港 -->
+
+        <section class="memory">
+
+            <figure class="photo-box">
+
+                <img src="sunset.jpg"
+                     alt="清水港の穏やかな景色">
+
+                <figcaption>
+                    SHIMIZU PORT
+                </figcaption>
+
+            </figure>
+
+            <div class="content">
+
+                <span class="number">MEMORY 02</span>
+
+                <h2>清水港の穏やかな風景</h2>
+
+                <div class="line"></div>
+
+                <p>
+                    清水港では、広い海と港の景色を
+                    楽しむことができました。
+                    当日は曇り空でしたが、
+                    海には落ち着いた美しさがありました。
+                </p>
+
+                <p>
+                    遠くに見える建物や港の風景は、
+                    普段見る景色とは違い、新鮮に感じました。
+                    海を眺めながら、ゆっくりとした時間を
+                    過ごすことができました。
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- 03 海と船 -->
+
+        <section class="memory">
+
+            <figure class="photo-box">
+
+                <img src="seaside.jpg"
+                     alt="広い海に浮かぶ大きな船">
+
+                <figcaption>
+                    OCEAN AND SHIP
+                </figcaption>
+
+            </figure>
+
+            <div class="content">
+
+                <span class="number">MEMORY 03</span>
+
+                <h2>海と船が作る美しい景色</h2>
+
+                <div class="line"></div>
+
+                <p>
+                    広い海に浮かぶ大きな船が
+                    とても印象に残りました。
+                    海と山、そして船が一緒に見える景色は、
+                    まるで一枚の絵のようでした。
+                </p>
+
+                <p>
+                    海を眺めていると、日常の忙しさを忘れ、
+                    穏やかな気持ちになりました。
+                    今回の旅行で見た風景の中でも、
+                    特に心に残った景色の一つです。
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- 04 ドリームプラザ -->
+
+        <section class="memory">
+
+            <figure class="photo-box">
+
+                <img src="walkway.jpg"
+                     alt="エスパルスドリームプラザの観覧車">
+
+                <figcaption>
+                    S-PULSE DREAM PLAZA
+                </figcaption>
+
+            </figure>
+
+            <div class="content">
+
+                <span class="number">MEMORY 04</span>
+
+                <h2>エスパルスドリームプラザでの思い出</h2>
+
+                <div class="line"></div>
+
+                <p>
+                    エスパルスドリームプラザでは、
+                    大きな観覧車がとても印象的でした。
+                    海の近くにあり、開放的で楽しい
+                    雰囲気を感じられる場所でした。
+                </p>
+
+                <p>
+                    周辺を散歩したり、写真を撮ったりして、
+                    楽しい時間を過ごしました。
+                    観覧車を背景に撮った写真は、
+                    今回の旅行の大切な思い出になりました。
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- 05 食事 -->
+
+        <section class="memory">
+
+            <figure class="photo-box">
+
+                <img src="dreamplaza.jpg"
+                     alt="研修旅行で楽しんだ料理">
+
+                <figcaption>
+                    FOOD MEMORIES
+                </figcaption>
+
+            </figure>
+
+            <div class="content">
+
+                <span class="number">MEMORY 05</span>
+
+                <h2>おいしい料理と楽しい時間</h2>
+
+                <div class="line"></div>
+
+                <p>
+                    食事では、パスタや唐揚げ、天ぷら、
+                    ポテトなど、さまざまな料理を楽しみました。
+                    一度にいろいろな味を楽しむことができ、
+                    とても満足しました。
+                </p>
+
+                <p>
+                    友達と一緒に食事をしながら話す時間も、
+                    旅行の楽しみの一つでした。
+                    おいしい料理と楽しい会話のおかげで、
+                    素敵な思い出ができました。
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- まとめ -->
+
+        <div class="summary">
+
+            <span>FINAL THOUGHTS</span>
+
+            <h2>研修旅行を終えて</h2>
+
+            <p>
+                今回の研修旅行を通して、日本の自然や地域の魅力を
+                改めて感じることができました。
+                美しい景色を見たり、おいしい料理を食べたり、
+                友達と一緒に楽しい時間を過ごしたりして、
+                とても充実した一日になりました。
+            </p>
+
+            <p>
+                普段の学校生活とは違う経験ができたことを
+                うれしく思います。
+                今回の旅行で撮った写真や心に残った思い出を、
+                これからも大切にしていきたいです。
+            </p>
+
+        </div>
+
+
+        <a href="index.html" class="back-btn">
+            ホームに戻る
+        </a>
+
+    </main>
+
+
+    <footer>
+
+        <p>中部コンピュータ・パティシエ専門学校</p>
+
+        <p>2027年度 研修旅行の思い出</p>
+
+        <p>SHIMIZU TRAVEL JOURNAL</p>
+
+    </footer>
+
+</body>
+</html>
