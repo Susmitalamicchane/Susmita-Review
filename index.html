@@ -535,7 +535,212 @@ header.hero {
     text-align: center;
     text-shadow: 0 2px 8px black;
 }
+/* Navigation Menu */
 
+.travel-nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 15px 20px;
+    background: #ffffff;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+}
+
+.travel-nav a {
+    color: #102a43;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+    padding: 8px 15px;
+    border-radius: 6px;
+    transition: 0.3s;
+}
+
+.travel-nav a:hover {
+    background: #0077b6;
+    color: white;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+section[id],
+div[id] {
+    scroll-margin-top: 150px;
+}
+
+/* Mobile Design */
+
+@media (max-width: 600px) {
+    .travel-nav {
+        gap: 5px;
+        padding: 10px;
+    }
+
+    .travel-nav a {
+        font-size: 12px;
+        padding: 6px 10px;
+    }
+}
+
+/* Reading Progress Bar */
+
+#progress-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 4px;
+    background: #00b4d8;
+    z-index: 9999;
+}
+
+/* Photo Zoom */
+.photo-box img,
+.gallery img {
+    cursor: zoom-in;
+    transition: filter 0.3s;
+}
+
+.photo-box img:hover,
+.gallery img:hover {
+    filter: brightness(1.08);
+}
+
+#photo-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.92);
+    z-index: 10000;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+}
+
+#photo-modal img {
+    max-width: 95%;
+    max-height: 90vh;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+#close-modal {
+    position: absolute;
+    top: 15px;
+    right: 25px;
+    color: white;
+    background: transparent;
+    border: none;
+    font-size: 40px;
+    cursor: pointer;
+}
+
+/* Photo Gallery */
+
+.gallery-section {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    margin: 35px 0;
+    text-align: center;
+}
+
+.gallery-section h2 {
+    color: #102a43;
+    font-size: 24px;
+}
+
+.gallery-section p {
+    color: #64748b;
+    font-size: 14px;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.gallery img {
+    width: 100%;
+    height: 230px;
+    object-fit: contain;
+    background: #f1f5f9;
+    border-radius: 8px;
+}
+
+/* Scroll Animation */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: opacity 0.7s, transform 0.7s;
+}
+
+.reveal.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Back to Top Button */
+
+#back-to-top {
+    display: none;
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    width: 48px;
+    height: 48px;
+    border: none;
+    border-radius: 50%;
+    background: #0077b6;
+    color: white;
+    font-size: 24px;
+    cursor: pointer;
+    z-index: 999;
+    box-shadow: 0 4px 15px #00000030;
+}
+
+#back-to-top:hover {
+    background: #102a43;
+}
+
+/* Mobile Design */
+
+@media (max-width: 600px) {
+    .gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .gallery img {
+        height: 160px;
+    }
+
+    .gallery-section {
+        padding: 15px;
+    }
+
+    #back-to-top {
+        right: 15px;
+        bottom: 15px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
 
 
     </style>
@@ -548,6 +753,15 @@ header.hero {
     <h1>仲間と刻んだ思い出</h1>
     <p>一緒に過ごした忘れられない一日</p>
 </header>
+<nav class="travel-nav">
+    <a href="#intro">はじめに</a>
+    <a href="#miho">三保の松原</a>
+    <a href="#port">清水港</a>
+    <a href="#sea">海と船</a>
+    <a href="#dream">ドリームプラザ</a>
+    <a href="#food">食事</a>
+    <a href="#summary">まとめ</a>
+</nav>
     <main class="container">
 
         <div class="student-info">
@@ -557,8 +771,7 @@ header.hero {
 
         <!-- はじめに -->
 
-        <div class="intro">
-
+<div class="intro" id="intro">
             <h2>はじめに</h2>
 
             <p>
@@ -574,8 +787,7 @@ header.hero {
 
         <!-- 01 三保の松原 -->
 
-        <section class="memory">
-
+<section class="memory" id="miho">
             <figure class="photo-box">
 
                 <img src="trees.jpg"
@@ -615,8 +827,7 @@ header.hero {
 
         <!-- 02 清水港 -->
 
-        <section class="memory">
-
+<section class="memory" id="port">
             <figure class="photo-box">
 
                 <img src="sunset.jpg"
@@ -657,8 +868,7 @@ header.hero {
 
         <!-- 03 海と船 -->
 
-        <section class="memory">
-
+<section class="memory" id="sea">
             <figure class="photo-box">
 
                 <img src="seaside.jpg"
@@ -699,8 +909,7 @@ header.hero {
 
         <!-- 04 ドリームプラザ -->
 
-        <section class="memory">
-
+<section class="memory" id="dream">
             <figure class="photo-box">
 
                 <img src="walkway.jpg"
@@ -741,8 +950,7 @@ header.hero {
 
         <!-- 05 食事 -->
 
-        <section class="memory">
-
+<section class="memory" id="food">
             <figure class="photo-box">
 
                 <img src="dreamplaza.jpg"
@@ -783,8 +991,7 @@ header.hero {
 
         <!-- まとめ -->
 
-        <div class="summary">
-
+<div class="summary" id="summary">
             <span>FINAL THOUGHTS</span>
 
             <h2>研修旅行を終えて</h2>
@@ -807,9 +1014,9 @@ header.hero {
         </div>
 
 
-        <a href="index.html" class="back-btn">
-            ホームに戻る
-        </a>
+<a href="https://ryugakuseirkg.github.io/Project-Travel/"
+   class="back-btn">
+    研修旅行サイトに戻る
 
     </main>
 
